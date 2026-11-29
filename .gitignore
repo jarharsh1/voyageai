@@ -29,3 +29,4 @@ Thumbs.db
 
 # SQL session files
 *.session.sql
+Render PostgreSQL.session.sql
