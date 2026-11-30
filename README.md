@@ -11,6 +11,7 @@ VoyageAI is a multi-agent travel planner. Enter a trip request in plain language
 | Checkpoint storage | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?logo=postgresql&logoColor=white) via Psycopg |
 | Travel data | [Tavily](https://docs.tavily.com/) for hotel search and [AviationStack](https://aviationstack.com/) for flight data |
 | Browser interface | ![JavaScript](https://img.shields.io/badge/JavaScript-323330?logo=javascript&logoColor=F7DF1E) with [Marked](https://marked.js.org/) and [html2pdf.js](https://github.com/eKoopmans/html2pdf.js) |
+| Container | ![Docker](https://img.shields.io/badge/Docker-1D63ED?logo=docker&logoColor=white) |
 
 ## What the app does
 
@@ -91,6 +92,19 @@ Try a request such as:
 
 > Plan a 5-day trip from Riyadh to Dubai with flights, budget hotels, and sightseeing for two adults.
 
+## Run with Docker
+
+Start Docker and create the `.env` file shown in [Run locally](#run-locally). Use a PostgreSQL address reachable from the container. For PostgreSQL running on the host with Docker Desktop, use `host.docker.internal` as the hostname in `DATABASE_URL`. [Docker Desktop networking](https://docs.docker.com/desktop/features/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host)
+
+From the repository root, build the image and start the container.
+
+```powershell
+docker build -t voyageai .
+docker run --rm --env-file .env -p 127.0.0.1:8000:8000 voyageai
+```
+
+Open [VoyageAI](http://127.0.0.1:8000/). The image uses Python 3.11 and starts Uvicorn on container port 8000. Docker passes credentials at startup via `--env-file`, and `.dockerignore` excludes local `.env` files from the build context.
+
 ## API
 
 Interactive API documentation is available at [`/docs`](http://127.0.0.1:8000/docs) while the server is running.
@@ -120,4 +134,5 @@ A successful response includes `success`, `thread_id`, `answer`, `flight_results
 | [tools/tavily_tool.py](tools/tavily_tool.py) | Tavily search and result formatting. |
 | [data/](data/) | City-to-airport mappings, country aliases, and preferred country airports. |
 | [templates/index.html](templates/index.html) and [static/](static/) | Browser interface, styling, API requests, and PDF export. |
+| [Dockerfile](Dockerfile) and [.dockerignore](.dockerignore) | Container image definition and build context exclusions. |
 | [test.py](test.py) | Interactive terminal demo. It uses the same backend configuration and requires `rich`. |
