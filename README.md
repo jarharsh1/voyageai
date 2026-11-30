@@ -2,6 +2,10 @@
 
 VoyageAI is a multi-agent travel planner. Enter a trip request in plain language to get flight information, hotel suggestions, a day-by-day itinerary, an estimated budget, and recommendations.
 
+## Production deployment
+
+VoyageAI is hosted on Render. [Open the live application](https://voyageai-18i5.onrender.com/) or [check the API health endpoint](https://voyageai-18i5.onrender.com/health).
+
 ## Tech stack
 
 | Area | Libraries and services |
