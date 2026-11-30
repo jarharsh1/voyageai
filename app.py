@@ -14,7 +14,7 @@ from backend import run_travel_agent
 BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
-    title='Voyage AI',
+    title='VoyageAI',
     description='LangGraph Multi-Agent Travel Iternary planner with FastAPI Frontend',
     version="2.0.0"
     )
