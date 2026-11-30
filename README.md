@@ -32,7 +32,7 @@ flowchart TD
     error["Return HTTP 400"]
     thread["Reuse the supplied thread ID or generate a new one"]
 
-    subgraph graph["LangGraph workflow"]
+    subgraph travel_workflow["LangGraph workflow"]
         flight["Flight agent resolves airports and looks up flights with AviationStack"]
         hotel["Hotel agent searches the web with Tavily using the travel prompt"]
         itinerary["Itinerary agent uses Groq to combine the prompt, flights, and hotels"]
@@ -48,7 +48,7 @@ flowchart TD
     request --> api --> valid
     valid -->|Yes| error
     valid -->|No| thread --> flight
-    graph -.-> database
+    travel_workflow -.-> database
     final --> response --> browser
 ```
 
