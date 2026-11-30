@@ -1,6 +1,6 @@
 # VoyageAI
 
-VoyageAI is a multi-agent travel planner with a web interface branded **TripMate AI**. Enter a trip request in plain language to get flight information, hotel suggestions, a day-by-day itinerary, an estimated budget, and recommendations.
+VoyageAI is a multi-agent travel planner. Enter a trip request in plain language to get flight information, hotel suggestions, a day-by-day itinerary, an estimated budget, and recommendations.
 
 ## Tech stack
 
@@ -26,7 +26,7 @@ Flight lookups use route filters and return flight status and schedule data. The
 
 ```mermaid
 flowchart TD
-    request["TripMate AI sends the travel prompt and optional thread ID"]
+    request["Browser sends the travel prompt and optional thread ID"]
     api["FastAPI receives POST /api/travel"]
     valid{"Is the prompt empty after trimming?"}
     error["Return HTTP 400"]
@@ -43,7 +43,7 @@ flowchart TD
 
     database[("PostgreSQL stores checkpoints by thread ID")]
     response["FastAPI returns the plan, tool results, and thread ID"]
-    browser["TripMate AI displays the plan, saves the thread ID, and offers copy and PDF export"]
+    browser["Browser displays the plan, saves the thread ID, and offers copy and PDF export"]
 
     request --> api --> valid
     valid -->|Yes| error
@@ -85,7 +85,7 @@ Start the development server.
 .\.venv\Scripts\python.exe app.py
 ```
 
-Open [TripMate AI](http://127.0.0.1:8000/). The browser loads Marked and html2pdf.js from CDNs for Markdown rendering and PDF export.
+Open [VoyageAI](http://127.0.0.1:8000/). The browser loads Marked and html2pdf.js from CDNs for Markdown rendering and PDF export.
 
 Try a request such as:
 
@@ -97,7 +97,7 @@ Interactive API documentation is available at [`/docs`](http://127.0.0.1:8000/do
 
 | Endpoint | Purpose |
 | --- | --- |
-| `GET /` | Serves the TripMate AI web interface. |
+| `GET /` | Serves the VoyageAI web interface. |
 | `POST /api/travel` | Generates a plan from a required `message` string and an optional `thread_id` string. |
 | `GET /health` | Confirms the FastAPI server is responding. |
 
