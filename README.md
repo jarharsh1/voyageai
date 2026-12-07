@@ -1,3 +1,5 @@
+![cover](docs/cover.png)
+
 # ✈ VoyageAI — Multi-Agent Travel & Event Planner
 
 > An agentic AI system that plans, researches, and books trips end-to-end using Claude, MCP servers, and a human-in-the-loop approval flow.
